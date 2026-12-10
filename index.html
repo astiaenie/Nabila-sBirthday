@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- OPENING -->
+    <section class="screen active" id="opening">
+
+        <div class="opening-frame"></div>
+
+        <div class="opening-content">
+            <h1 class="opening-title">Happy Birthday!</h1>
+
+            <div class="opening-envelope-area">
+                <span class="outside-heart">♡</span>
+
+                <div class="envelope" onclick="openEnvelope()">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="envelope-seal">N</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="click-text">Click the seal to open</p>
+        </div>
+
+        <!-- Hiasan kado -->
+        <svg class="opening-decoration gift-decoration"
+             viewBox="0 0 120 120" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#947c78" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M25 58 L60 42 L95 58 L60 76 Z"/>
+                <path d="M25 58 V91 L60 109 V76"/>
+                <path d="M95 58 V91 L60 109"/>
+                <path d="M60 76 V109"/>
+                <path d="M60 42 C42 35 35 23 44 19 C55 15 61 33 60 42"/>
+                <path d="M60 42 C70 25 86 21 88 30 C90 40 72 43 60 42"/>
+                <path d="M18 39 L22 31 M14 48 L7 45 M102 38 L108 31"/>
+            </g>
+        </svg>
+
+        <!-- Hiasan balon -->
+        <svg class="opening-decoration balloon-decoration"
+             viewBox="0 0 120 150" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#947c78" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M32 58 C8 28 22 4 40 8 C60 12 53 39 32 58 Z"/>
+                <path d="M68 65 C47 32 62 12 81 17 C101 22 91 48 68 65 Z"/>
+                <path d="M92 76 C75 49 91 31 105 38 C121 46 110 67 92 76 Z"/>
+                <path d="M32 58 L43 135"/>
+                <path d="M68 65 L57 135"/>
+                <path d="M92 76 L66 135"/>
+            </g>
+        </svg>
+
+    </section>
+
+    <!-- MAIN MENU -->
+    <section class="screen" id="mainMenu">
+        <h1>For Your Special Day 💗</h1>
+        <p class="subtitle">Choose something special for you.</p>
+
+        <div class="menu-container">
+            <button onclick="showScreen('letterPage')">💌 Message</button>
+            <button onclick="showScreen('flowerPage')">🌷 Flowers</button>
+            <button onclick="showScreen('cakePage')">🎂 Birthday Cake</button>
+            <button onclick="showScreen('memoriesPage')">📸 Memories</button>
+            <button onclick="showScreen('musicPage')">🎵 Music</button>
+        </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="screen content-screen" id="letterPage">
+
+        <div class="letter-heading">
+            <p class="letter-small-title">A LITTLE SOMETHING FOR YOU</p>
+            <h1>A Love Letter For You</h1>
+        </div>
+
+        <div class="letter-stage">
+
+            <div class="letter-photo">
+                <img src="Foto5.jpeg" alt="Our Memory">
+            </div>
+
+            <div class="letter-card slide-1">
+                <div class="letter-paper">
+                    <p class="letter-number" id="letterNumber"></p>
+                    <h2 id="letterTitle"></h2>
+                    <p id="letterText"></p>
+                </div>
+            </div>
+
+            <div class="letter-navigation">
+                <button onclick="changeLetter(-1)">← Previous</button>
+                <span id="letterCounter"></span>
+                <button onclick="changeLetter(1)">Next →</button>
+            </div>
+
+        </div>
+
+        <button class="back-button" onclick="showScreen('mainMenu')">
+            ← Back to Menu
+        </button>
+    </section>
+
+    <!-- FLOWERS -->
+    <section class="screen content-screen" id="flowerPage">
+        <h1>Flowers For You 🌷</h1>
+        <p class="subtitle">A special bouquet, just for you.</p>
+
+        <div class="flower-layout">
+
+            <div class="flower-notes left-notes">
+
+                <div class="flower-note">
+                    Keep being cute, cute and beautiful Nabila. 💕
+                </div>
+
+                <div class="flower-note">
+                    You are kind in ways that truly matter. ❤️
+                </div>
+
+                <div class="flower-note">
+                    Stay together forever until whenever. 🫶
+                </div>
+
+            </div>
+
+            <div class="bouquet-container">
+                <img src="bouquet.png" alt="Beautiful flower bouquet">
+            </div>
+
+            <div class="flower-notes right-notes">
+
+                <div class="flower-note">
+                    Even if the people around you—or even the whole world—don’t take your side, you still have me. 🫂
+                </div>
+
+                <div class="flower-note">
+                    Continue to look after your health, safety, and well-being.
+                </div>
+
+                <div class="flower-note">
+                    You are growing into the best version of yourself.
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="back-button" onclick="showScreen('mainMenu')">
+            ← Back to Menu
+        </button>
+    </section>
+
+    <!-- CAKE -->
+    <section class="screen content-screen" id="cakePage">
+        <h1>Make A Wish! 🎂</h1>
+        <p class="subtitle">A little cake for your special day.</p>
+
+        <div class="cake-container">
+            <img src="cake.png" alt="Pink birthday cake">
+        </div>
+
+        <p class="cake-message">
+            Close your eyes, make a wish, and blow out the candle! ❤️
+        </p>
+
+        <button class="back-button" onclick="showScreen('mainMenu')">
+            ← Back to Menu
+        </button>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="screen content-screen" id="memoriesPage">
+        <h1>Memories 📸</h1>
+        <p class="subtitle">Some moments worth remembering.</p>
+
+        <div class="photo-gallery">
+            <div class="photo"><img src="Foto1.jpeg" alt="Memory 1"></div>
+            <div class="photo"><img src="Foto2.jpeg" alt="Memory 2"></div>
+            <div class="photo"><img src="Foto3.jpeg" alt="Memory 3"></div>
+            <div class="photo"><img src="Foto4.jpeg" alt="Memory 4"></div>
+        </div>
+
+        <button class="back-button" onclick="showScreen('mainMenu')">
+            ← Back to Menu
+        </button>
+    </section>
+
+    <!-- MUSIC -->
+    <section class="screen content-screen" id="musicPage">
+        <h1>A Song For You 🎵</h1>
+        <p class="subtitle">A little music to make your day special.</p>
+
+        <div class="music-player">
+            <div class="vinyl" id="vinyl">
+                <div class="vinyl-center">❤️</div>
+            </div>
+
+            <h2>Special Birthday Song</h2>
+            <audio id="birthdayMusic" src="music.mp3" controls></audio>
+
+            <button onclick="toggleMusic()" id="musicButton">
+                ▶ Play Music
+            </button>
+        </div>
+
+        <button class="back-button" onclick="showScreen('mainMenu')">
+            ← Back to Menu
+        </button>
+    </section>
+
+</body>
+</html>
